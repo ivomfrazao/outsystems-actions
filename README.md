@@ -4,18 +4,11 @@ A Chromium extension that monitors OutSystems Service Center and LifeTime and no
 
 ## Features
 
-- Detects deployment statuses in real-time
-- Browser notifications for final states (success, warning, error, intervention)
-- Stale deployment detection: if the browser is closed while a deployment is running, an "Unknown" history entry and notification are created on the next browser start; reopening the deployment page resolves the entry to its real status
-- Badge indicator on extension icon
-- Deployment history with configurable limits (max count and max age in days)
-- Click any card to open the deployment — reuses an existing tab when possible
-- Delete individual history entries from the popup
-- Card enter/leave animations (can be disabled in Settings)
-- Swipe or click the bottom nav to slide between Deployments and Settings; click animation mirrors the swipe motion
-- User-configurable notification preferences — master "All Notifications" toggle plus per-outcome filters (success, warning, error, intervention, unknown)
-- Cards show a type label in the meta row (`Deploy` / `Solution`) so you can distinguish LifeTime deployments from Solution publishes at a glance
-- LifeTime cards show the deployed application name(s) extracted from the deployment plan (e.g. `MyApp +2`); when no names are available the card falls back to `Deploy`
+- **Real-time tracking** of LifeTime deployments and Service Center publishes (solutions, applications and modules), with the status shown as a coloured dot in the tab title and in the badge on the extension icon
+- **Browser notifications** when a deployment or publish finishes, with a setting for each outcome (success, warning, error, intervention, unknown) to choose which ones notify you
+- **History** of recent deployments and publishes. Each card shows the type and application name, and clicking it opens the deployment
+- **Interrupted deployments**: if the browser closed during a deployment, it's flagged as "Unknown" on the next start, and its real status is filled in when you reopen the deployment page
+- **Settings** for history limits, notifications and appearance, plus a debug log for bug reports
 
 ## Installation
 
@@ -30,11 +23,9 @@ To install manually from source:
 
 ## Usage
 
-- Navigate to any OutSystems Service Center or LifeTime page.
-- The extension will automatically monitor for deployments.
-- Notifications will appear for final states based on your preferences.
-- Click the extension icon to view recent history and adjust settings.
-- Settings → About shows the installed version and links to the repository, release notes and issue forms.
+1. Open any OutSystems Service Center or LifeTime page. Monitoring starts automatically.
+2. You get a notification when a deployment or publish finishes.
+3. Click the extension icon to see the history and change settings.
 
 ## Feedback & bug reports
 
@@ -99,7 +90,7 @@ Upload `dist.zip` manually to the [Edge Add-ons Partner Center](https://partner.
 ## Notes
 
 - Tested on Chromium-based browsers.
-- Permissions required: notifications, storage, tabs, host access to Service Center and LifeTime domains.
+- Permissions required: notifications, storage, tabs, and host access to `/ServiceCenter/` and `/LifeTime/` pages on any domain.
 
 ## Disclaimer
 

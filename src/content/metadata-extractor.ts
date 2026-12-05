@@ -28,7 +28,7 @@ export function extractMetadata(originalTitle: string, deploymentType: Deploymen
 
   // For Application publishes the title doesn't include the app name; extract it
   // from the progress table. Use textContent so collapsed/hidden rows are included.
-  if (!name) {
+  if (!name && deploymentType === DType.Application) {
     const tableText = document.getElementById('MessagesTable')?.textContent ?? '';
     const match = tableText.match(/Creating Application '([^']+)'/);
     name = match?.[1] ?? null;

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Publishing an application pack in Service Center was reported as a solution publish, in both the popup and the notification. Application publishes are now their own type, labelled "Application".
+
+---
+
 ## 1.2.3 — 2026-11-23
 
 ### Fixed

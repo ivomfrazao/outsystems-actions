@@ -23,12 +23,14 @@ const BADGE_CONFIG = {
 const TYPE_KEY: Record<string, string> = {
   [DeploymentType.eSpace]:             'notif_type_module',
   [DeploymentType.Solution]:           'notif_type_solution',
+  [DeploymentType.Application]:        'notif_type_application',
   [DeploymentType.LifeTimeDeployment]: 'notif_type_lifetime',
 };
 
 const ACTION_KEY: Record<string, string> = {
   [DeploymentType.eSpace]:             'notif_action_publish',
   [DeploymentType.Solution]:           'notif_action_publish',
+  [DeploymentType.Application]:        'notif_action_publish',
   [DeploymentType.LifeTimeDeployment]: 'notif_action_deployment',
 };
 

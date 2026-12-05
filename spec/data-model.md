@@ -21,7 +21,7 @@
 ```
 
 - `id`: composite key `"<timestamp>-<tabId>"`
-- `type`: `"eSpace"`, `"Solution"`, or `"LifeTimeDeployment"`
+- `type`: `"eSpace"`, `"Solution"`, `"Application"`, or `"LifeTimeDeployment"`
 - `status`: `"in_progress"`, `"success"`, `"warning"`, `"error"`, `"intervention"`
 
 ---

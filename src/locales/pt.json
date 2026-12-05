@@ -43,6 +43,7 @@
   "type_deploy": "Implementar",
   "type_solution": "Solução",
   "type_module": "Módulo",
+  "type_application": "Aplicação",
   "type_unknown": "Desconhecido",
 
   "delete_from_history": "Eliminar do histórico",

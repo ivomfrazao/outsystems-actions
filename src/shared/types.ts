@@ -1,6 +1,7 @@
 export const DeploymentType = {
   eSpace:             'eSpace',
   Solution:           'Solution',
+  Application:        'Application',
   LifeTimeDeployment: 'LifeTimeDeployment',
 } as const;
 export type DeploymentType = (typeof DeploymentType)[keyof typeof DeploymentType];

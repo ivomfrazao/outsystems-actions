@@ -45,7 +45,7 @@ Both path segments are case-insensitive across OutSystems installations; all thr
 
 #### 3.1.1 Service Center
 
-The extension must detect completion of both **eSpace publish operations** and **Solution publish operations**.
+The extension must detect completion of **eSpace (module) publish operations**, **Solution publish operations** and **Application publish operations**.
 
 It must detect and classify the following states for both publish types:
 
@@ -88,6 +88,16 @@ Solution publish operations may involve:
 
 The solution name must be extracted from the page heading element (the element whose `id` ends with `wtTitle_wtTitle`), which contains text in the form `"Publish ... Solution <Name>"`. The page title is generic ("Upload/Publish Solution") and does not include the name.
 
+##### 3.1.1.3 Application Publish
+
+Service Center publishes application packs (`.oap`) on the same `Solution_Publish.aspx` page as solutions, and with the same generic page title ("Upload/Publish Solution"). An application publish is a distinct type from both a solution publish and a module (eSpace) publish and must be reported as such.
+
+A `Solution_Publish.aspx` page must be classified as an application publish when an element whose `id` ends with `_wtTitle` has text matching `Publish Application Pack` (words may be separated by non-breaking spaces). Otherwise it is a solution publish.
+
+The application name must be extracted from the `MessagesTable` log line `Creating Application '<Name>'`, read with `textContent` so collapsed rows are included. This extraction applies only to application publishes.
+
+Application publish pages use a step-based table without explicit timestamps; start and end times fall back to wall-clock time (see §6).
+
 #### 3.1.2 LifeTime
 
 The extension must detect states of **Deployment Plan executions**.
@@ -128,15 +138,15 @@ When a deployment reaches a **final state** (`success`, `warning`, `error`, `int
 
 The notification **title** must follow the format `"<Type> <Action> <Status>"`, where:
 
-| Field  | eSpace      | Solution    | LifeTime    |
-|--------|-------------|-------------|-------------|
-| Type   | Application | Solution    | LifeTime    |
-| Action | Publish     | Publish     | Deployment  |
-| Status | Successful  | Successful  | Successful  |
+| Field  | eSpace      | Solution    | Application | LifeTime    |
+|--------|-------------|-------------|-------------|-------------|
+| Type   | Module      | Solution    | Application | LifeTime    |
+| Action | Publish     | Publish     | Publish     | Deployment  |
+| Status | Successful  | Successful  | Successful  | Successful  |
 
 Status values (same for all types): `Successful`, `with Warnings`, `with Errors`, `Needs Intervention`, `Outcome Unknown`.
 
-Examples: `"Solution Publish Successful"`, `"Application Publish with Warnings"`, `"LifeTime Deployment with Errors"`.
+Examples: `"Solution Publish Successful"`, `"Application Publish with Warnings"`, `"Module Publish with Errors"`, `"LifeTime Deployment with Errors"`.
 
 No notification must be shown for `in_progress` states.
 
@@ -192,11 +202,11 @@ Each entry must include:
 - Start time and end time (extracted from `MessagesTable` when available)
 - URL to the deployment result page
 
-When the deployment name is unavailable, the card displays a type-based fallback label: `"Deploy"` for LifeTime deployments and `"Solution"` for Solution publishes. eSpace publishes always have a name extracted from the page.
+When the deployment name is unavailable, the card displays a type-based fallback label: `"Deploy"` for LifeTime deployments, `"Solution"` for Solution publishes, `"Application"` for Application publishes and `"Module"` for eSpace publishes.
 
 Cards display metadata on two lines:
 
-- **Line 1** — type label · server · environment. The type label is `"Deploy"` for LifeTime deployments and `"Solution"` for Solution publishes; it is omitted for eSpace publishes. Server and environment are omitted if unavailable.
+- **Line 1** — type label · server · environment. The type label is `"Deploy"` for LifeTime deployments, `"Solution"` for Solution publishes, `"Application"` for Application publishes and `"Module"` for eSpace publishes. Server and environment are omitted if unavailable.
 - **Line 2** — date derived from the entry's timestamp, followed by the time range: `D Mon · HH:MM:SS → HH:MM:SS` when both times are known, `D Mon · HH:MM:SS` when only the start time is available, or `D Mon · HH:MM:SS` (locale-formatted completion time) as a fallback.
 
 Start and end times are sourced in order of preference:

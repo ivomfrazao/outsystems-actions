@@ -30,7 +30,18 @@
 - [ ] Detects `error`.
 - [ ] Detects `intervention`.
 
-### 2.3 LifeTime — Deployment Plans
+### 2.3 Service Center — Application Publish
+
+- [ ] An application pack publish on `Solution_Publish.aspx` is classified as an Application publish, not a Solution publish.
+- [ ] The card shows the `Application` type label and the application name.
+- [ ] The notification title reads `Application Publish <Status>`.
+- [ ] Detects `in_progress` state.
+- [ ] Detects `success`.
+- [ ] Detects `warning`.
+- [ ] Detects `error`.
+- [ ] Detects `intervention`.
+
+### 2.4 LifeTime — Deployment Plans
 
 - [ ] Detects `in_progress` state.
 - [ ] Detects `success`.
@@ -38,7 +49,7 @@
 - [ ] Detects `error`.
 - [ ] Detects `intervention`.
 
-### 2.4 Multi-Tab Behaviour
+### 2.5 Multi-Tab Behaviour
 
 - [ ] Deployments in different tabs are handled independently.
 - [ ] Notifications reference the correct tab.

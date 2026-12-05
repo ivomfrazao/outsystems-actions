@@ -27,6 +27,7 @@ const TYPE_KEY: Partial<Record<string, string>> = {
   [DeploymentType.eSpace]:             'type_module',
   [DeploymentType.LifeTimeDeployment]: 'type_deploy',
   [DeploymentType.Solution]:           'type_solution',
+  [DeploymentType.Application]:        'type_application',
 };
 
 // Tracks which card IDs are currently in the DOM so we can diff on each render.
